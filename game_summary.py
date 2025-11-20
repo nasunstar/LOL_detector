@@ -59,6 +59,14 @@ def extract_game_summary(timeline_data, match_detail, participants_data, target_
     # 팀별 골드 추이 (10분, 20분, 30분)
     gold_snapshots = {}
     
+    # 타워-오브젝트 교환 추적
+    tower_kills = []  # (timestamp, team_id, tower_type)
+    objective_kills = []  # (timestamp, team_id, objective_type)
+    tower_objective_trades = []  # 교환 이벤트
+    
+    # 초반 갱킹 추적 (10분 이전)
+    early_ganks = []  # (timestamp, ganker_id, lane, result)
+    
     for frame in frames:
         timestamp = frame.get('timestamp', 0) / 1000  # 초 단위
         minute = int(timestamp / 60)
@@ -126,6 +134,27 @@ def extract_game_summary(timeline_data, match_detail, participants_data, target_
                         killer_name = participant_id_map.get(killer_id, 'Unknown')
                         victim_name = participant_id_map.get(victim_id, 'Unknown')
                         
+                        # 초반 갱킹 감지 (10분 이전, 정글러가 라인에서 킬)
+                        if minute <= 10:
+                            # killer가 정글러인지 확인
+                            killer_position = None
+                            for p in participants_data:
+                                if p.get('participantId') == killer_id:
+                                    killer_position = p.get('teamPosition', '')
+                                    break
+                            
+                            if killer_position == 'JUNGLE':
+                                # 어시스트한 사람들 확인 (갱킹)
+                                assists = event.get('assistingParticipantIds', [])
+                                if assists:
+                                    assist_names = [participant_id_map.get(aid, 'Unknown') for aid in assists]
+                                    early_ganks.append({
+                                        'time': minute,
+                                        'type': 'gank',
+                                        'team': 'our' if killer_team == target_team_id else 'enemy',
+                                        'description': f"{minute}분: {killer_name}(정글)이(가) {victim_name} 갱킹 성공 (어시: {', '.join(assist_names)})"
+                                    })
+                        
                         # 첫 킬
                         if event.get('firstBlood', False):
                             major_events.append({
@@ -154,6 +183,27 @@ def extract_game_summary(timeline_data, match_detail, participants_data, target_
                         'type': objective_name
                     })
                     
+                    # 오브젝트 처치 기록
+                    objective_kills.append({
+                        'timestamp': timestamp,
+                        'team_id': team_id_obj,
+                        'type': objective_name,
+                        'minute': minute
+                    })
+                    
+                    # 타워-오브젝트 교환 확인 (30초 이내)
+                    for tower_kill in tower_kills:
+                        time_diff = abs(timestamp - tower_kill['timestamp'])
+                        if time_diff <= 30 and tower_kill['team_id'] != team_id_obj:
+                            # 교환 발생
+                            tower_objective_trades.append({
+                                'time': minute,
+                                'type': 'trade',
+                                'team': 'our' if is_our_team else 'enemy',
+                                'description': f"{minute}분: {'우리 팀' if is_our_team else '적 팀'} {objective_name} 처치 ↔ {tower_kill['minute']}분 적 타워 파괴 (교환)"
+                            })
+                            break
+                    
                     major_events.append({
                         'time': minute,
                         'type': 'objective',
@@ -168,6 +218,27 @@ def extract_game_summary(timeline_data, match_detail, participants_data, target_
                         team_id_obj = event.get('teamId', 0)
                         is_our_team = team_id_obj == target_team_id
                         tower_type = event.get('towerType', '')
+                        
+                        # 타워 파괴 기록
+                        tower_kills.append({
+                            'timestamp': timestamp,
+                            'team_id': team_id_obj,
+                            'tower_type': tower_type,
+                            'minute': minute
+                        })
+                        
+                        # 오브젝트-타워 교환 확인 (30초 이내)
+                        for obj_kill in objective_kills:
+                            time_diff = abs(timestamp - obj_kill['timestamp'])
+                            if time_diff <= 30 and obj_kill['team_id'] != team_id_obj:
+                                # 교환 발생
+                                tower_objective_trades.append({
+                                    'time': minute,
+                                    'type': 'trade',
+                                    'team': 'our' if is_our_team else 'enemy',
+                                    'description': f"{minute}분: {'우리 팀' if is_our_team else '적 팀'} 타워 파괴 ↔ {obj_kill['minute']}분 적 {obj_kill['type']} 처치 (교환)"
+                                })
+                                break
                         
                         if tower_type in ['INNER_TURRET', 'INHIBITOR_BUILDING', 'NEXUS_TURRET']:
                             building_name = "억제기 타워" if tower_type == 'INHIBITOR_BUILDING' else ("넥서스 타워" if tower_type == 'NEXUS_TURRET' else "내부 타워")
@@ -224,12 +295,23 @@ def extract_game_summary(timeline_data, match_detail, participants_data, target_
         }
     }
     
+    # 타워-오브젝트 교환 이벤트를 주요 이벤트에 추가
+    major_events.extend(tower_objective_trades)
+    
+    # 초반 갱킹을 주요 이벤트에 추가
+    major_events.extend(early_ganks)
+    
+    # 시간순으로 정렬
+    major_events.sort(key=lambda x: x['time'])
+    
     return {
         'gameDuration': round(game_duration_minutes, 1),
         'result': '승리' if any(p['win'] for p in participants_data if p['teamId'] == target_team_id) else '패배',
-        'majorEvents': major_events[:20],  # 최대 20개 이벤트
+        'majorEvents': major_events[:25],  # 최대 25개 이벤트 (교환, 갱킹 포함)
         'gamePhases': game_phases,
-        'teamStats': team_stats
+        'teamStats': team_stats,
+        'towerObjectiveTrades': len(tower_objective_trades),
+        'earlyGanks': len(early_ganks)
     }
 
 
@@ -256,8 +338,16 @@ def format_game_summary_for_ai(game_summary):
         summary_text += f"- {minute}분: 우리팀 {gold_data['our_team']:,}골드 / 적팀 {gold_data['enemy_team']:,}골드 (차이: {diff_text})\n"
     
     summary_text += "\n주요 이벤트:\n"
-    for event in game_summary['majorEvents'][:10]:  # 최대 10개만
+    for event in game_summary['majorEvents'][:15]:  # 최대 15개 (교환, 갱킹 포함)
         summary_text += f"- {event['description']}\n"
+    
+    # 타워-오브젝트 교환 요약
+    if game_summary.get('towerObjectiveTrades', 0) > 0:
+        summary_text += f"\n타워-오브젝트 교환: 총 {game_summary['towerObjectiveTrades']}회 발생\n"
+    
+    # 초반 갱킹 요약
+    if game_summary.get('earlyGanks', 0) > 0:
+        summary_text += f"초반 갱킹(10분 이전): 총 {game_summary['earlyGanks']}회 발생\n"
     
     return summary_text
 

@@ -7,12 +7,72 @@
 import os
 import json
 import requests
+import sys
+import httpx  # httpx를 먼저 import
+
+# httpx 헤더 인코딩 문제 해결
+# httpx._models 모듈의 _normalize_header_value 함수를 직접 수정
+_httpx_original_normalize = httpx._models._normalize_header_value
+
+def patched_httpx_normalize(value, encoding=None):
+    """UTF-8을 사용하는 헤더 값 정규화"""
+    if isinstance(value, bytes):
+        return value
+    if isinstance(value, str):
+        try:
+            # ASCII로 인코딩 가능하면 원본 함수 사용
+            value.encode("ascii")
+            return _httpx_original_normalize(value, encoding or "ascii")
+        except UnicodeEncodeError:
+            # 한글이 포함된 경우 UTF-8로 인코딩
+            return value.encode("utf-8")
+    return _httpx_original_normalize(value, encoding or "utf-8")
+
+# 패치 적용 - httpx._models 모듈에 직접 적용
+httpx._models._normalize_header_value = patched_httpx_normalize
+
+# httpx.Headers 클래스를 직접 monkey patch
+_original_headers_init = httpx.Headers.__init__
+
+def patched_headers_init(self, headers=None, encoding=None):
+    """httpx.Headers 초기화 시 UTF-8 인코딩 사용"""
+    # encoding이 None이면 UTF-8로 설정
+    if encoding is None:
+        encoding = "utf-8"
+    # 원본 함수 호출
+    return _original_headers_init(self, headers, encoding)
+
+httpx.Headers.__init__ = patched_headers_init
+
 from dotenv import load_dotenv
 from riotwatcher import LolWatcher, ApiError
 from openai import OpenAI
+import openai
 import asyncio
 import time
 from game_summary import extract_game_summary, format_game_summary_for_ai
+from metrics_calculator import calculate_all_metrics
+from ward_analyzer import extract_key_wards
+
+# Windows에서 UTF-8 인코딩 설정
+if sys.platform == 'win32':
+    import locale
+    # 환경 변수 설정
+    os.environ['PYTHONIOENCODING'] = 'utf-8'
+    # 표준 출력 인코딩 설정
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')
+        sys.stderr.reconfigure(encoding='utf-8')
+    except:
+        pass
+    # 로케일 설정 시도
+    try:
+        locale.setlocale(locale.LC_ALL, 'en_US.UTF-8')
+    except:
+        try:
+            locale.setlocale(locale.LC_ALL, 'C.UTF-8')
+        except:
+            pass
 
 # 환경 변수 로드
 load_dotenv()
@@ -20,6 +80,21 @@ load_dotenv()
 # API 클라이언트 초기화
 RIOT_API_KEY = os.getenv('RIOT_API_KEY')
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
+
+# OpenAI API 키 인코딩 문제 해결
+if OPENAI_API_KEY:
+    # API 키에서 잘못된 문자 제거 (인코딩 문제로 인한 손상 방지)
+    OPENAI_API_KEY = OPENAI_API_KEY.strip()
+    # ASCII가 아닌 문자 제거 (API 키는 ASCII만 사용)
+    OPENAI_API_KEY = ''.join(char for char in OPENAI_API_KEY if ord(char) < 128)
+    # API 키 형식 검증 (sk-로 시작해야 함)
+    if not OPENAI_API_KEY.startswith('sk-'):
+        print("[경고] OpenAI API 키 형식이 올바르지 않습니다.")
+        OPENAI_API_KEY = None
+
+# OpenAI 클라이언트 초기화
+# httpx 패치는 위에서 이미 적용됨
+openai_client = OpenAI(api_key=OPENAI_API_KEY)
 
 # 디버깅: 환경 변수 확인
 if not RIOT_API_KEY:
@@ -38,7 +113,7 @@ if not RIOT_API_KEY or not OPENAI_API_KEY:
     raise ValueError("RIOT_API_KEY와 OPENAI_API_KEY가 .env 파일에 설정되어야 합니다.")
 
 lol_watcher = LolWatcher(RIOT_API_KEY)
-openai_client = OpenAI(api_key=OPENAI_API_KEY)
+# openai_client는 위에서 이미 초기화됨
 
 # 한국 서버 설정
 REGION = 'kr'
@@ -219,14 +294,14 @@ def analyze_match(summoner_name, tag):
             champion_name = participant['championName']
             champion_info = get_champion_info(champion_name)
             
-            # 추가 지표 계산
-            game_duration = match_detail['info']['gameDuration'] / 60  # 분 단위
-            cs_total = participant.get('totalMinionsKilled', 0) + participant.get('neutralMinionsKilled', 0)
-            cs_per_min = round(cs_total / game_duration, 1) if game_duration > 0 else 0
-            gold_per_min = round(participant['goldEarned'] / game_duration, 1) if game_duration > 0 else 0
+            # 지표 계산 (metrics_calculator 모듈 사용)
+            participant_id = participant['participantId']
+            calculated_metrics = calculate_all_metrics(participant, match_detail, timeline_data)
+            
+            # 핵심 와드 추출
+            key_wards = extract_key_wards(timeline_data, participant_id, team_id)
             
             # 타임라인 데이터 분석 (사망 위치 및 오브젝트 교환)
-            participant_id = participant['participantId']
             deaths_in_enemy_territory = 0  # 적 진영에서 죽은 횟수
             deaths_after_objective = 0  # 오브젝트 처치 후 죽은 횟수
             deaths_before_objective_lost = 0  # 오브젝트 손실 전에 죽은 횟수
@@ -322,13 +397,27 @@ def analyze_match(summoner_name, tag):
                 'wardsPlaced': participant.get('wardsPlaced', 0),
                 'wardsKilled': participant.get('wardsKilled', 0),
                 'visionWardsBoughtInGame': participant.get('visionWardsBoughtInGame', 0),
+                # 핵심 와드 (전략적 위치)
+                'keyWards': key_wards,  # 최대 15개
                 # 골드 및 CS
                 'goldEarned': participant['goldEarned'],
-                'goldPerMinute': gold_per_min,
                 'totalMinionsKilled': participant.get('totalMinionsKilled', 0),
                 'neutralMinionsKilled': participant.get('neutralMinionsKilled', 0),
-                'totalCS': cs_total,
-                'csPerMinute': cs_per_min,
+                'totalCS': calculated_metrics['cs_total'],
+                'csPerMinute': calculated_metrics['cs_per_min'],
+                'goldPerMinute': calculated_metrics['gold_per_min'],
+                # 타임라인 기반 지표 (10분 시점)
+                'csAt10': calculated_metrics['csAt10'],
+                'goldAt10': calculated_metrics['goldAt10'],
+                'levelAt10': calculated_metrics['levelAt10'],
+                'xpAt10': calculated_metrics['xpAt10'],
+                # 효율성 지표
+                'dpm': calculated_metrics['dpm'],  # 분당 딜량
+                'damagePerGold': calculated_metrics['damagePerGold'],  # 딜/골드 비율
+                'damagePerDeath': calculated_metrics['damagePerDeath'],  # 데스당 딜량
+                'kdaRatio': calculated_metrics['kdaRatio'],  # KDA 비율
+                'damagePerKill': calculated_metrics['damagePerKill'],  # 킬당 딜량
+                'visionPerMinute': calculated_metrics['visionPerMinute'],  # 분당 시야 점수
                 # 오브젝트 관련
                 'turretKills': participant.get('turretKills', 0),
                 'inhibitorKills': participant.get('inhibitorKills', 0),
@@ -415,9 +504,10 @@ def analyze_match(summoner_name, tag):
 - **솔킬(`soloKills`)**: 개인 기량의 지표. 솔킬이 많으면 라인전이나 1:1 전투에서 우수함.
 - **오브젝트 딜량(`damageDealtToObjectives`, `damageDealtToTurrets`)**: 용, 바론, 타워 딜량이 높으면 승리에 직접 기여한 것으로 평가.
 - **오브젝트 처치(`turretKills`, `dragonKills`, `baronKills`)**: 오브젝트를 많이 처치했으면 전략적 기여도가 높음.
-- **시야 지표**: `wardsPlaced`, `wardsKilled`, `visionWardsBoughtInGame`이 높으면 맵 컨트롤에 기여.
-- **CS 효율(`csPerMinute`)**: 포지션에 맞는 CS 수치인지 확인. 너무 낮으면 문제.
-- **골드 효율(`goldPerMinute`)**: 골드 획득 효율이 높으면 좋은 평가.
+- **시야 지표**: `wardsPlaced`, `wardsKilled`, `visionWardsBoughtInGame`이 높으면 맵 컨트롤에 기여. `keyWards`는 전략적으로 중요한 위치(용/바론 앞, 적 정글 등)에 설치한 와드 목록. 핵심 와드가 많으면 전략적 판단력이 뛰어난 것으로 평가.
+- **CS 효율(`csPerMinute`, `csAt10`)**: 포지션에 맞는 CS 수치인지 확인. 10분 CS가 낮으면 라인전 패배.
+- **골드 효율(`goldPerMinute`, `goldAt10`)**: 골드 획득 효율이 높으면 좋은 평가. 10분 골드로 초반 우위 판단.
+- **효율성 지표**: `dpm` (분당 딜량)이 높으면 좋음. `damagePerGold`가 높으면 골드 효율이 좋음. `damagePerDeath`가 높으면 죽어도 딜을 넣은 것.
 - **CC 시간(`timeCCingOthers`)**: CC 챔피언의 경우 이 수치가 높으면 팀에 기여한 것으로 평가.
 - **사망 위치(`deathsInEnemyTerritory`)**: 적 진영에서 죽은 횟수가 많으면 위험한 플레이를 했다는 의미. 하지만 오브젝트 교환(`deathsAfterObjective`)이면 정당화될 수 있음.
 - **오브젝트 교환(`deathsAfterObjective`)**: 오브젝트를 처치한 후 죽은 경우, 교환이 성공한 것으로 평가. 용/바론을 먹고 죽었으면 긍정적 평가.
@@ -449,12 +539,82 @@ def analyze_match(summoner_name, tag):
         # 게임 요약을 AI 프롬프트 형식으로 변환
         game_summary_text = format_game_summary_for_ai(game_summary)
         
+        # JSON 데이터를 UTF-8로 인코딩하여 문자열로 변환
+        # JSON 직렬화 가능한 데이터만 포함 (예: datetime, set 등 제거)
+        try:
+            # JSON 직렬화 가능하도록 데이터 정리
+            clean_same_team = []
+            for p in same_team:
+                clean_p = {}
+                for key, value in p.items():
+                    # JSON 직렬화 가능한 타입만 포함
+                    if isinstance(value, (str, int, float, bool, list, dict, type(None))):
+                        # 문자열에 제어 문자 제거
+                        if isinstance(value, str):
+                            # 제어 문자 제거 (탭, 개행 등은 유지)
+                            value = ''.join(char for char in value if ord(char) >= 32 or char in '\n\r\t')
+                        clean_p[key] = value
+                    elif isinstance(value, (set, tuple)):
+                        clean_p[key] = list(value)
+                    else:
+                        # 기타 타입은 문자열로 변환
+                        clean_p[key] = str(value)
+                clean_same_team.append(clean_p)
+            
+            # JSON 직렬화 시도
+            participant_json = json.dumps(clean_same_team, ensure_ascii=False, indent=2)
+            
+            # JSON 유효성 검증
+            json.loads(participant_json)  # 역직렬화로 검증
+            
+        except (TypeError, ValueError) as json_err:
+            print(f"   ⚠️ JSON 직렬화 오류: {json_err}")
+            import traceback
+            traceback.print_exc()
+            # 원본 데이터로 시도 (default=str 사용)
+            try:
+                participant_json = json.dumps(same_team, ensure_ascii=False, indent=2, default=str)
+                json.loads(participant_json)  # 검증
+            except Exception as e2:
+                print(f"   ❌ JSON 직렬화 완전 실패: {e2}")
+                print("   💡 문제가 있는 데이터 필드 확인 중...")
+                # 각 필드별로 검증
+                for i, p in enumerate(same_team):
+                    for key, value in p.items():
+                        try:
+                            json.dumps({key: value}, ensure_ascii=False, default=str)
+                        except Exception as field_err:
+                            print(f"   ⚠️ 문제 필드 [{i}].{key}: {type(value)} = {str(value)[:50]}")
+                return
+        
         user_prompt = f"""{game_summary_text}
 
 같은 팀 5명의 경기 데이터:
-{json.dumps(same_team, ensure_ascii=False, indent=2)}"""
+{participant_json}"""
+        
+        # 디버깅: 프롬프트 길이 확인
+        prompt_length = len(user_prompt) + len(system_prompt)
+        print(f"   📊 프롬프트 길이: {prompt_length:,} 문자 (약 {prompt_length // 4:,} 토큰)")
+        print(f"   📊 JSON 길이: {len(participant_json):,} 문자")
+        
+        # 메시지 검증
+        try:
+            # System prompt 검증
+            system_prompt_bytes = system_prompt.encode('utf-8')
+            # User prompt 검증
+            user_prompt_bytes = user_prompt.encode('utf-8')
+            print(f"   ✅ 메시지 인코딩 검증 완료")
+        except UnicodeEncodeError as enc_err:
+            print(f"   ❌ 인코딩 오류: {enc_err}")
+            return
         
         try:
+            # OpenAI API 호출 전에 패치 재확인
+            # httpx 모듈이 다시 로드되었을 수 있으므로 패치 재적용
+            if httpx._models._normalize_header_value is not patched_httpx_normalize:
+                httpx._models._normalize_header_value = patched_httpx_normalize
+            
+            # OpenAI API 호출 (UTF-8 인코딩 보장)
             response = openai_client.chat.completions.create(
                 model="gpt-4o-mini",
                 messages=[
@@ -465,8 +625,119 @@ def analyze_match(summoner_name, tag):
             )
             
             analysis_result = response.choices[0].message.content
+        except openai.BadRequestError as e:
+            print(f"   ❌ OpenAI API Bad Request 오류: {e}")
+            print("   💡 가능한 원인: 메시지가 너무 길거나 JSON 형식 오류")
+            print(f"   📊 System Prompt 길이: {len(system_prompt):,} 문자")
+            print(f"   📊 User Prompt 길이: {len(user_prompt):,} 문자")
+            print(f"   📊 총 길이: {len(system_prompt) + len(user_prompt):,} 문자")
+            
+            # JSON 데이터 크기 확인
+            if len(participant_json) > 50000:
+                print(f"   ⚠️ JSON 데이터가 너무 큽니다: {len(participant_json):,} 문자")
+                print("   💡 JSON 데이터를 축약하여 재시도...")
+                # JSON을 더 간결하게 만들기
+                try:
+                    # keyWards를 요약 형식으로 변환
+                    for p in clean_same_team:
+                        if 'keyWards' in p and isinstance(p['keyWards'], list):
+                            # 와드 개수만 저장
+                            p['keyWardsCount'] = len(p['keyWards'])
+                            # 처음 5개만 저장
+                            p['keyWards'] = p['keyWards'][:5]
+                    
+                    participant_json = json.dumps(clean_same_team, ensure_ascii=False, indent=2)
+                    user_prompt = f"""{game_summary_text}
+
+같은 팀 5명의 경기 데이터:
+{participant_json}"""
+                    
+                    response = openai_client.chat.completions.create(
+                        model="gpt-4o-mini",
+                        messages=[
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_prompt}
+                        ],
+                        temperature=0.7
+                    )
+                    analysis_result = response.choices[0].message.content
+                except Exception as e2:
+                    print(f"   ❌ 재시도 실패: {e2}")
+                    import traceback
+                    traceback.print_exc()
+                    return
+            else:
+                # 에러 응답 상세 정보 확인
+                try:
+                    if hasattr(e, 'response') and e.response is not None:
+                        error_body = e.response.text
+                        print(f"   📋 에러 응답 본문: {error_body}")
+                    elif hasattr(e, 'body') and e.body:
+                        print(f"   📋 에러 본문: {e.body}")
+                except Exception as err_info:
+                    print(f"   ⚠️ 에러 정보 추출 실패: {err_info}")
+                
+                # JSON 유효성 재검증
+                try:
+                    test_json = json.loads(participant_json)
+                    print(f"   ✅ JSON 유효성 검증 통과")
+                except json.JSONDecodeError as json_err:
+                    print(f"   ❌ JSON 유효성 검증 실패: {json_err}")
+                    print(f"   📍 JSON 오류 위치: {json_err.pos if hasattr(json_err, 'pos') else '알 수 없음'}")
+                
+                # 간단한 테스트 요청으로 API 연결 확인 (영어로 테스트)
+                print("   🔍 API 연결 테스트 중...")
+                try:
+                    test_response = openai_client.chat.completions.create(
+                        model="gpt-4o-mini",
+                        messages=[
+                            {"role": "user", "content": "test"}
+                        ],
+                        max_tokens=10
+                    )
+                    print("   ✅ API 연결 정상")
+                except Exception as test_err:
+                    print(f"   ❌ API 연결 테스트 실패: {test_err}")
+                    print("   💡 httpx 패치가 문제일 수 있습니다. 패치를 제거하고 재시도...")
+                    # httpx 패치 제거 후 재시도 (원본 함수 복원)
+                    try:
+                        # 원본 함수 복원
+                        httpx._models._normalize_header_value = _httpx_original_normalize
+                    except:
+                        # 복원 실패 시 그냥 진행
+                        pass
+                    # 새로운 클라이언트 생성 (로컬 변수로 생성)
+                    retry_client = OpenAI(api_key=OPENAI_API_KEY)
+                    print("   🔄 패치 제거 후 재시도...")
+                    try:
+                        response = retry_client.chat.completions.create(
+                            model="gpt-4o-mini",
+                            messages=[
+                                {"role": "system", "content": system_prompt},
+                                {"role": "user", "content": user_prompt}
+                            ],
+                            temperature=0.7
+                        )
+                        analysis_result = response.choices[0].message.content
+                        print("   ✅ 패치 제거 후 성공!")
+                    except Exception as retry_err:
+                        print(f"   ❌ 재시도 실패: {retry_err}")
+                        import traceback
+                        traceback.print_exc()
+                        return
+                
+                import traceback
+                traceback.print_exc()
+                return
+        except UnicodeEncodeError as e:
+            print(f"   ❌ 인코딩 오류: {e}")
+            import traceback
+            traceback.print_exc()
+            return
         except Exception as e:
             print(f"   ❌ OpenAI API 오류: {e}")
+            import traceback
+            traceback.print_exc()
             return
         
         # 6. 결과 출력

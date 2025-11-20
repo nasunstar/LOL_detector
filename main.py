@@ -9,6 +9,8 @@ import asyncio
 import time
 import requests
 from game_summary import extract_game_summary, format_game_summary_for_ai
+from metrics_calculator import calculate_all_metrics
+from ward_analyzer import extract_key_wards
 
 # 환경 변수 로드
 load_dotenv()
@@ -223,14 +225,14 @@ async def detailed_analysis(ctx, summoner_info: str):
             champion_name = participant['championName']
             champion_info = get_champion_info(champion_name)
             
-            # 추가 지표 계산
-            game_duration = match_detail['info']['gameDuration'] / 60  # 분 단위
-            cs_total = participant.get('totalMinionsKilled', 0) + participant.get('neutralMinionsKilled', 0)
-            cs_per_min = round(cs_total / game_duration, 1) if game_duration > 0 else 0
-            gold_per_min = round(participant['goldEarned'] / game_duration, 1) if game_duration > 0 else 0
+            # 지표 계산 (metrics_calculator 모듈 사용)
+            participant_id = participant['participantId']
+            calculated_metrics = calculate_all_metrics(participant, match_detail, timeline_data)
+            
+            # 핵심 와드 추출
+            key_wards = extract_key_wards(timeline_data, participant_id, team_id)
             
             # 타임라인 데이터 분석 (사망 위치 및 오브젝트 교환)
-            participant_id = participant['participantId']
             deaths_in_enemy_territory = 0  # 적 진영에서 죽은 횟수
             deaths_after_objective = 0  # 오브젝트 처치 후 죽은 횟수
             deaths_before_objective_lost = 0  # 오브젝트 손실 전에 죽은 횟수
@@ -323,13 +325,27 @@ async def detailed_analysis(ctx, summoner_info: str):
                 'wardsPlaced': participant.get('wardsPlaced', 0),
                 'wardsKilled': participant.get('wardsKilled', 0),
                 'visionWardsBoughtInGame': participant.get('visionWardsBoughtInGame', 0),
+                # 핵심 와드 (전략적 위치)
+                'keyWards': key_wards,  # 최대 15개
                 # 골드 및 CS
                 'goldEarned': participant['goldEarned'],
-                'goldPerMinute': gold_per_min,
                 'totalMinionsKilled': participant.get('totalMinionsKilled', 0),
                 'neutralMinionsKilled': participant.get('neutralMinionsKilled', 0),
-                'totalCS': cs_total,
-                'csPerMinute': cs_per_min,
+                'totalCS': calculated_metrics['cs_total'],
+                'csPerMinute': calculated_metrics['cs_per_min'],
+                'goldPerMinute': calculated_metrics['gold_per_min'],
+                # 타임라인 기반 지표 (10분 시점)
+                'csAt10': calculated_metrics['csAt10'],
+                'goldAt10': calculated_metrics['goldAt10'],
+                'levelAt10': calculated_metrics['levelAt10'],
+                'xpAt10': calculated_metrics['xpAt10'],
+                # 효율성 지표
+                'dpm': calculated_metrics['dpm'],  # 분당 딜량
+                'damagePerGold': calculated_metrics['damagePerGold'],  # 딜/골드 비율
+                'damagePerDeath': calculated_metrics['damagePerDeath'],  # 데스당 딜량
+                'kdaRatio': calculated_metrics['kdaRatio'],  # KDA 비율
+                'damagePerKill': calculated_metrics['damagePerKill'],  # 킬당 딜량
+                'visionPerMinute': calculated_metrics['visionPerMinute'],  # 분당 시야 점수
                 # 오브젝트 관련
                 'turretKills': participant.get('turretKills', 0),
                 'inhibitorKills': participant.get('inhibitorKills', 0),
@@ -389,6 +405,8 @@ async def detailed_analysis(ctx, summoner_info: str):
 - **딜량**: `totalDamageDealt` (챔피언 딜), `damageDealtToObjectives` (오브젝트 딜), `damageDealtToTurrets` (타워 딜)
 - **시야**: `visionScore`, `wardsPlaced` (와드 설치), `wardsKilled` (와드 제거), `visionWardsBoughtInGame` (제어 와드)
 - **CS/골드**: `totalCS`, `csPerMinute`, `goldEarned`, `goldPerMinute`
+- **10분 시점 지표**: `csAt10`, `goldAt10`, `levelAt10`, `xpAt10` (라인전 평가용)
+- **효율성 지표**: `dpm` (분당 딜량), `damagePerGold` (딜/골드 비율), `damagePerDeath` (데스당 딜량), `kdaRatio` (KDA 비율), `damagePerKill` (킬당 딜량), `visionPerMinute` (분당 시야 점수)
 - **오브젝트**: `turretKills`, `inhibitorKills`, `dragonKills`, `baronKills`, `firstTowerKill`
 - **사망 위치 및 교환**: `deathsInEnemyTerritory` (적 진영에서 죽은 횟수), `deathsAfterObjective` (오브젝트 처치 후 죽은 횟수 - 교환), `deathsBeforeObjectiveLost` (오브젝트 손실 전에 죽은 횟수)
 - **기타**: `totalHeal`, `timeCCingOthers` (CC 시간), `totalTimeSpentDead` (죽어있던 시간)
@@ -408,9 +426,10 @@ async def detailed_analysis(ctx, summoner_info: str):
 - **솔킬(`soloKills`)**: 개인 기량의 지표. 솔킬이 많으면 라인전이나 1:1 전투에서 우수함.
 - **오브젝트 딜량(`damageDealtToObjectives`, `damageDealtToTurrets`)**: 용, 바론, 타워 딜량이 높으면 승리에 직접 기여한 것으로 평가.
 - **오브젝트 처치(`turretKills`, `dragonKills`, `baronKills`)**: 오브젝트를 많이 처치했으면 전략적 기여도가 높음.
-- **시야 지표**: `wardsPlaced`, `wardsKilled`, `visionWardsBoughtInGame`이 높으면 맵 컨트롤에 기여.
-- **CS 효율(`csPerMinute`)**: 포지션에 맞는 CS 수치인지 확인. 너무 낮으면 문제.
-- **골드 효율(`goldPerMinute`)**: 골드 획득 효율이 높으면 좋은 평가.
+- **시야 지표**: `wardsPlaced`, `wardsKilled`, `visionWardsBoughtInGame`이 높으면 맵 컨트롤에 기여. `keyWards`는 전략적으로 중요한 위치(용/바론 앞, 적 정글 등)에 설치한 와드 목록. 핵심 와드가 많으면 전략적 판단력이 뛰어난 것으로 평가.
+- **CS 효율(`csPerMinute`, `csAt10`)**: 포지션에 맞는 CS 수치인지 확인. 10분 CS가 낮으면 라인전 패배.
+- **골드 효율(`goldPerMinute`, `goldAt10`)**: 골드 획득 효율이 높으면 좋은 평가. 10분 골드로 초반 우위 판단.
+- **효율성 지표**: `dpm` (분당 딜량)이 높으면 좋음. `damagePerGold`가 높으면 골드 효율이 좋음. `damagePerDeath`가 높으면 죽어도 딜을 넣은 것.
 - **CC 시간(`timeCCingOthers`)**: CC 챔피언의 경우 이 수치가 높으면 팀에 기여한 것으로 평가.
 - **사망 위치(`deathsInEnemyTerritory`)**: 적 진영에서 죽은 횟수가 많으면 위험한 플레이를 했다는 의미. 하지만 오브젝트 교환(`deathsAfterObjective`)이면 정당화될 수 있음.
 - **오브젝트 교환(`deathsAfterObjective`)**: 오브젝트를 처치한 후 죽은 경우, 교환이 성공한 것으로 평가. 용/바론을 먹고 죽었으면 긍정적 평가.
@@ -442,12 +461,16 @@ async def detailed_analysis(ctx, summoner_info: str):
         # 게임 요약을 AI 프롬프트 형식으로 변환
         game_summary_text = format_game_summary_for_ai(game_summary)
         
+        # JSON 데이터를 UTF-8로 인코딩하여 문자열로 변환
+        participant_json = json.dumps(same_team, ensure_ascii=False, indent=2)
+        
         user_prompt = f"""{game_summary_text}
 
 같은 팀 5명의 경기 데이터:
-{json.dumps(same_team, ensure_ascii=False, indent=2)}"""
+{participant_json}"""
         
         try:
+            # OpenAI API 호출 (UTF-8 인코딩 보장)
             response = openai_client.chat.completions.create(
                 model="gpt-4o-mini",
                 messages=[
