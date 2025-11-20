@@ -8,4 +8,5 @@ venv/
 env/
 ENV/
 .venv
+champions_backup_*.json
 

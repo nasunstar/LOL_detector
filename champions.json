@@ -6,7 +6,7 @@
       "isSupport": false,
       "isCarry": true,
       "damageType": "AD",
-      "description": "탑 라인 전사형 챔피언. 딜량과 받은 피해량 모두 중요."
+      "description": "Aatrox: 스택을 쌓아 강력한 피흡과 지속 전투 능력이 중요함."
     },
     "Ahri": {
       "role": "Mage",
@@ -14,7 +14,1015 @@
       "isSupport": false,
       "isCarry": true,
       "damageType": "AP",
-      "description": "미드 라인 마법사. 딜량이 핵심 지표."
+      "description": "아리: 스킬 연계를 통한 암살과 포킹 능력이 핵심이다."
+    },
+    "Akali": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 아칼리: 암살 능력과 적의 시야를 무시한 기동성이 핵심이다."
+    },
+    "Akshan": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 악샨: 암살과 포킹을 통해 적을 빠르게 처치하고 시야 확보가 중요함."
+    },
+    "Alistar": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "Hybrid",
+      "description": "알리스타: CC기와 피흡을 활용한 탱킹과 팀 보호가 중요함."
+    },
+    "Ambessa": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "앰베사: 스택을 쌓아 피흡으로 생존하며, 적을 암살하는 것이 핵심이다."
+    },
+    "Amumu": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "아무무: 궁극기를 통한 군중 제어와 지속적인 AP 딜링이 핵심이다."
+    },
+    "Anivia": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 아니비아: 포킹과 강력한 CC로 적의 이동을 제어하고, 얼음 장막로 시야 확보가 중요함."
+    },
+    "Annie": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "안니: 스택을 쌓아 강력한 폭발 데미지를 지닌 순간적인 암살이 중요함."
+    },
+    "Aphelios": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "아펠리오스: 무기 전환과 피흡을 활용해 지속적인 딜과 생존이 중요함."
+    },
+    "Ashe": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "아쉬: 기본 공격과 스킬로 적을 느리게 하여 안전한 포킹이 중요함."
+    },
+    "AurelionSol": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 아우렐리온 솔: 포킹과 시야 확보가 핵심이며, 스킬 연계로 적을 괴롭히는 능력이 중요함."
+    },
+    "Aurora": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 오로라: 포킹 능력과 스택을 통한 지속 데미지가 핵심이다."
+    },
+    "Azir": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "아지르: 포킹과 시야 장악이 핵심이며, 궁극기로 팀 전투를 이끌어야 함."
+    },
+    "Bard": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "- 바드: 시야 확보와 궁극기를 통한 아군 지원이 핵심이다."
+    },
+    "Belveth": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "벨베스: 스택을 쌓아 강력한 피흡과 암살 효과를 발휘해야 함."
+    },
+    "Blitzcrank": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "블리츠크랭크: 스킬 활용으로 적을 끌어내고, CC와 탱킹이 핵심이다."
+    },
+    "Brand": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "브랜드: 강력한 포킹과 스킬 연계를 통한 스택 적용이 핵심입니다."
+    },
+    "Braum": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "- 브라움: 방어력과 CC를 활용한 아군 보호가 핵심이며, 시야 확보가 중요함."
+    },
+    "Briar": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "브라이어: 스택을 통한 피흡과 적 암살 능력이 중요하다."
+    },
+    "Caitlyn": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "케이틀린: 긴 사거리와 트랩을 활용한 포킹 능력이 중요함."
+    },
+    "Camille": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 카밀: 치명적인 암살과 스택 기반 강화를 통해 적을 무력화하는 것이 중요함."
+    },
+    "Cassiopeia": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 카시오페아: 지속적인 포킹과 스택을 통한 강력한 AP 딜이 중요함."
+    },
+    "Chogath": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "초가스: 스택을 통한 강력한 생존력과 피흡으로 적을 압박하는 것이 중요함."
+    },
+    "Corki": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "코르키: 포킹과 스택을 통한 지속적인 딜링이 핵심이며, 피흡으로 생존력을 높이는 것이 중요함."
+    },
+    "Darius": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "다리우스: 스택을 쌓아 강력한 피흡과 전투 지속력을 극대화하는 것이 중요함."
+    },
+    "Diana": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 다이아나: 빠른 암살과 스택 기반의 피흡이 핵심 요소임."
+    },
+    "Draven": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "드레이븐: 스택을 쌓아 강력한 AD 딜링과 피흡이 핵심이다."
+    },
+    "DrMundo": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "- 문도박사: 스택과 피흡을 통한 지속 생존이 핵심이며, 강력한 포킹 능력이 중요함."
+    },
+    "Ekko": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "에코: 암살 능력과 시야 확보가 중요하며, 피흡으로 생존력을 높인다."
+    },
+    "Elise": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "엘리스를 평가할 때, 암살 및 피흡 능력과 시야 확보가 중요하다."
+    },
+    "Evelynn": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 에블린: 스택을 쌓아 피흡과 암살을 극대화하며, 적의 시야를 회피하는 것이 중요함."
+    },
+    "Ezreal": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "- 이즈리얼: 포킹과 피흡을 통한 지속적인 생존이 핵심이다."
+    },
+    "Fiddlesticks": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "피흡과 스택 관리로 생존력을 높이고, 시야 확보가 필수적임."
+    },
+    "Fiora": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "피오라: 높은 암살 능력과 피흡을 활용한 지속적인 전투력이 중요함."
+    },
+    "Fizz": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 피즈: 암살과 피흡이 핵심이며, 빠른 이동과 기습력이 중요함."
+    },
+    "Galio": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "갈리오: 큰 군중 제어와 방어 능력이 핵심이며, 팀fight에서의 영향력이 중요함."
+    },
+    "Gangplank": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 갱플랭크: 포킹과 시야 확보가 중요하며, 스택과 피흡으로 지속적인 생존이 핵심임."
+    },
+    "Garen": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "가렌: 피흡과 강력한 돌진으로 적을 빠르게 처치하는 것이 중요함."
+    },
+    "Gnar": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "Hybrid",
+      "description": "Gnar: 변신 후 스택 관리와 CC를 통한 팀fight 영향력이 중요함."
+    },
+    "Gragas": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "그라가스: 피흡과 CC를 통한 생존력, 폭발적인 포킹 능력이 중요함."
+    },
+    "Graves": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 그레이브즈: 근거리에서의 피흡과 암살 능력이 중요하며, 스킬 활용이 핵심임."
+    },
+    "Gwen": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "Gwen: 스택을 통한 강력한 피흡과 암살 능력이 중요하다."
+    },
+    "Hecarim": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "헤카림: 스택 기반의 피흡과 빠른 이동으로 적을 암살하는 능력이 중요함."
+    },
+    "Heimerdinger": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "헤머딩거: 포킹 능력이 뛰어나고, 시야 장악을 통한 안전한 전투가 중요함."
+    },
+    "Hwei": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "Hwei: 스택으로 강력한 포킹 능력을 발휘하며, 피흡으로 지속력을 유지하는 것이 중요함."
+    },
+    "Illaoi": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 일라오이: 스택을 쌓아 피흡을 극대화하며 지속전투 능력이 중요함."
+    },
+    "Irelia": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "Irelia: 스택 관리와 피흡으로 생존하며, 적 암살과 포킹이 중요함."
+    },
+    "Ivern": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "아이번: 스택을 통한 자원 관리와 시야 제공이 핵심이며, 아군 지원 능력이 중요함."
+    },
+    "Janna": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "- 잔나: 아군 보호와 시야 확보가 핵심이며, 강력한 CC와 회복 능력이 중요함."
+    },
+    "JarvanIV": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "- 자르반 4세: 뛰어난 진입과 군중 제어가 중요하며, 적을 가두는 능력이 핵심이다."
+    },
+    "Jax": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "Jax: 스택 증가로 강력한 딜링이 가능하며, 피흡과 생존력이 중요함."
+    },
+    "Jayce": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 제이스: 포킹과 암살이 핵심이며, 스킬 연계로 강력한 AD 데미지를 주는 것이 중요함."
+    },
+    "Jhin": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "진: 원거리에서의 포킹과 치명적인 스킬 연계가 핵심이다."
+    },
+    "Jinx": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 징크스: 킬 스택과 피흡을 통한 생존이 중요하며, 포킹 능력도 필수적임."
+    },
+    "Kaisa": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "카이사: 스택을 쌓아 강력한 암살과 피흡으로 적을 처치하는 것이 중요함."
+    },
+    "Kalista": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "칼리스타: 스택을 쌓아 강력한 피흡과 기동성을 활용한 암살이 중요함."
+    },
+    "Karma": {
+      "role": "Mage",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "Karma: 포킹과 시야 제공이 핵심이며, 유틸성으로 팀 지원이 중요함."
+    },
+    "Karthus": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "카서스: 궁극기를 통한 전장 시야 확보와 지속적인 AP 딜이 중요함."
+    },
+    "Kassadin": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 카사딘: 스택을 통한 강력한 암살과 시야 확보가 중요하다."
+    },
+    "Katarina": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "카타리나: 빠른 암살과 스킬 연계를 통한 즉각적인 딜과 피흡이 중요함."
+    },
+    "Kayle": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "- 케이틀: 스택을 통한 성장과 적의 생존을 무시하는 궁극기가 핵심임."
+    },
+    "Kayn": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 케인: 스택을 쌓아 암살과 피흡을 극대화하는 것이 중요함."
+    },
+    "Kennen": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "- 케넨: 스킬 연계로 적에게 지속적인 AP 데미지를 주고, 궁극기로 팀 전투에서의 영향력이 중요함."
+    },
+    "Khazix": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "카직스: 암살과 스택을 통한 피흡이 중요하며, 적을 고립시키는 능력이 핵심임."
+    },
+    "Kindred": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 킨드레드: 스택을 통한 데미지 증가와 적 시야 확보가 핵심이다."
+    },
+    "Kled": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 클레드: 스택을 통해 증가하는 피해량과 피흡, 강력한 돌진이 중요함."
+    },
+    "KogMaw": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "코그모: 스택을 통한 딜링과 피흡, 포킹 능력이 중요하다."
+    },
+    "KSante": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "- KSante: 스택을 쌓아 방어력을 높이고, 피흡을 통해 지속 생존이 중요함."
+    },
+    "Leblanc": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "레블랑: 안정적인 암살과 포킹을 통해 적의 시야를 통제하는 것이 중요함."
+    },
+    "LeeSin": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "리 신: 기동성과 암살 능력이 중요하며, 적 시야 제거가 핵심이다."
+    },
+    "Leona": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "레오나: CC와 탱킹이 핵심이며, 아군 보호와 시야 확보가 중요함."
+    },
+    "Lillia": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "릴리아: 스택을 통한 지속적인 AP 딜과 적 시야 방해가 핵심이다."
+    },
+    "Lissandra": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 리산드라: CC와 스킬로 적을 제어하며, 포킹과 생존 능력이 중요함."
+    },
+    "Lucian": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "루시안: 빠른 딜링과 암살 능력이 중요하며, 적의 시야를 방해하는 것이 핵심이다."
+    },
+    "Lulu": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "룰루: 아군 보호와 시야 확보가 핵심이며, 변이 활용이 중요함."
+    },
+    "Lux": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 럭스: 포킹과 시야 장악이 핵심이며, 스킬 연계로 적에게 큰 AP 데미지를 입힐 수 있음."
+    },
+    "Malphite": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "말파이트: AP 위주의 포킹과 강력한 군중제어로 팀 전투에서 영향력이 중요함."
+    },
+    "Malzahar": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "말자하: 스택을 쌓아 강력한 풀링과 지속적인 AP 딜을 활용해야 함."
+    },
+    "Maokai": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "마오카이: 스택을 통한 강력한 탱킹과 피흡으로 팀fight에서 생존력 극대화가 중요함."
+    },
+    "MasterYi": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "마스터 이: 스택을 쌓아 피흡과 암살 능력을 극대화하는 것이 중요함."
+    },
+    "Mel": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "멜: 스택 기반의 포킹 능력과 피흡으로 지속적인 생존이 중요함."
+    },
+    "Milio": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "미리오: 아군의 생존과 피흡 능력 강화가 중요하며, 시야 장악이 핵심이다."
+    },
+    "MissFortune": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "미스 포츈: 강력한 포킹과 AOE 데미지를 활용한 팀 전투에서의 영향력이 중요함."
+    },
+    "MonkeyKing": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "몽키킹: 스택을 쌓아 강력한 돌진과 피흡으로 전투에서 생존하는 것이 중요함."
+    },
+    "Mordekaiser": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "모르가나: 스택을 활용한 피흡과 강력한 포킹이 핵심이다."
+    },
+    "Morgana": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 모르가나: 스킬로 적의 이동을 차단하고 아군의 생존을 돕는 것이 중요함."
+    },
+    "Naafiri": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "나피리: 스택을 쌓아 강력한 암살 능력과 피흡으로 적을 처치하는 것이 핵심."
+    },
+    "Nami": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "- 나미: 스킬을 통한 치유와 CC 제공이 핵심이며, 시야 확보가 중요함."
+    },
+    "Nasus": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "- 나서스: 스택을 쌓아 강력한 후반 딜러로 성장하며, 피흡과 탱킹이 중요함."
+    },
+    "Nautilus": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "- 노틸러스: CC와 탱킹을 통해 아군을 보호하며, 시야 확보가 중요함."
+    },
+    "Neeko": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "니코: 스킬 활용과 적 시야 조절이 중요하며, 기습과 포킹 능력이 핵심이다."
+    },
+    "Nidalee": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "니달리: 스킬 연계를 통한 스택과 피흡으로 암살 및 포킹 능력이 중요함."
+    },
+    "Nilah": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "니라: 피흡과 스택을 통해 지속적인 생존과 딜링이 중요함."
+    },
+    "Nocturne": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "노cturne: 암살 능력과 시야 확보가 중요하며, 피흡으로 생존력이 높음."
+    },
+    "Nunu": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "누누: 스택을 통한 지속 피해와 강력한 방어력, 시야 확보가 중요함."
+    },
+    "Olaf": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "올라프: 피흡과 공격 속도가 중요하며, 강력한 근접 전투 능력이 핵심임."
+    },
+    "Orianna": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "오리안나: 스킬 활용과 포킹 능력이 중요하며, 적의 위치 조절이 핵심이다."
+    },
+    "Ornn": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "오른: 스택을 통한 아이템 강화와 강력한 진입기, 탱킹 능력이 중요함."
+    },
+    "Pantheon": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 판테온: 강력한 암살과 포킹 능력으로 적을 압박하는 것이 중요함."
+    },
+    "Poppy": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "- 포피: 적의 이동을 방해하며 강력한 탱킹과 CC로 팀fight에서의 생존력이 중요함."
+    },
+    "Pyke": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 파이크: 암살과 피흡으로 적 챔피언을 제거하고, 시야 확보가 중요함."
+    },
+    "Qiyana": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 키아나: 적의 시야를 무력화하며, 지형 활용한 암살과 포킹이 핵심임."
+    },
+    "Quinn": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "퀸: 빠른 이동과 시야 제공이 핵심이며, 적 암살과 포킹 능력이 중요함."
+    },
+    "Rakan": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "- 라칸: 시야 확보와 아군 보호(이동기, CC)가 핵심이며, 피흡 능력도 중요함."
+    },
+    "Rammus": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "람머스: 스택을 통한 방어력과 기절이 핵심이며, 진입과 생존 능력이 중요함."
+    },
+    "RekSai": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "렐: 시야 확보와 피흡을 통한 생존력이 핵심이며, 빠른 암살 능력이 중요함."
+    },
+    "Rell": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "렐: 적에게 강한 CC를 제공하며, 탱킹과 아군 보호가 핵심이다."
+    },
+    "Renata": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "레나타: 아군 보호와 피흡을 통한 지속적인 생존이 중요함."
+    },
+    "Renekton": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "레넥톤: 스택 관리와 피흡을 통해 지속적인 전투 능력이 중요함."
+    },
+    "Rengar": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "Rengar: 스택을 쌓아 암살하는 능력과 시야 확보가 핵심이다."
+    },
+    "Riven": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 리븐: 스킬 연계와 피흡을 통한 생존이 핵심이며, 적 암살 능력이 중요함."
+    },
+    "Rumble": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "럼블: 지속적인 구역 제어와 강력한 포킹 능력이 핵심이다."
+    },
+    "Ryze": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 라이즈: 스택을 통한 지속적인 딜링과 연계기 활용이 중요함."
+    },
+    "Samira": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "사미라: 스택을 쌓아 강력한 피흡과 암살 능력을 극대화하는 것이 중요함."
+    },
+    "Sejuani": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "세주아니: CC기와 탱킹 능력으로 아군을 보호하고 적을 제압하는 것이 중요함."
+    },
+    "Senna": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "- 세나: 스택을 통해 강력한 피흡과 시야 확보가 핵심이다."
+    },
+    "Seraphine": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "세라핀: 포킹과 시야 확보가 핵심이며, 아군 지원과 피흡 능력이 중요함."
+    },
+    "Sett": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- Sett: 스택을 통한 피흡과 강력한 순간 폭발력이 중요함."
+    },
+    "Shaco": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "샤코: 암살과 스택 기반 피흡이 핵심으로, 기습과 시야 관리가 중요함."
+    },
+    "Shen": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "- Shen: 궁극기로 시야 확보와 아군 보호가 핵심이며, 탱킹과 피흡이 중요함."
+    },
+    "Shyvana": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 쉬바나: 스택 관리와 피흡이 중요하며, 강력한 폭발 데미지가 핵심임."
+    },
+    "Singed": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "싱드: 지속적인 스택 증가와 독으로 적을 괴롭히며 탱킹과 CC가 중요함."
+    },
+    "Sion": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "- 사이온: 스택을 통한 생존력과 강력한 돌진으로 팀 전투에서의 영향력이 중요함."
+    },
+    "Sivir": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "시비르: 적의 시야를 확보하며, 피흡과 포킹으로 지속적인 딜링이 중요함."
+    },
+    "Skarner": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "스카너: 스택을 쌓아 강력한 CC와 피흡으로 전투 지속력이 중요함."
+    },
+    "Smolder": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "Smolder: 스택을 통한 지속적인 딜링과 피흡으로 생존력을 극대화하는 게 중요함."
+    },
+    "Sona": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "소나: 팀의 생존과 CC 제공이 중요하며, 스킬 활용으로 포킹과 치유를 극대화해야 함."
     },
     "Soraka": {
       "role": "Support",
@@ -22,24 +1030,351 @@
       "isSupport": true,
       "isCarry": false,
       "damageType": "AP",
-      "description": "힐러 서포터. 딜량보다 힐량과 시야 점수가 중요."
+      "description": "소라카: 아군 회복과 시야 확보가 핵심이며, 효율적인 포킹이 중요함."
+    },
+    "Swain": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "스웨인: 스택 기반의 피흡과 강력한 군중 제어로 팀 전투에서 영향력이 중요함."
+    },
+    "Sylas": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 실라스: 적의 궁극기를 훔쳐 다양한 상황에서 암살과 포킹 능력이 중요함."
+    },
+    "Syndra": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 신드라: 스킬 활용과 스택 관리로 강력한 포킹 및 암살 능력이 중요함."
+    },
+    "TahmKench": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "타릭: 피흡과 보호막을 통해 아군 생존을 극대화하는 것이 중요함."
+    },
+    "Taliyah": {
+      "role": "Mage",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "타리야: 포킹과 지형 활용이 핵심이며, 적을 압박하고 시야 장악이 중요함."
+    },
+    "Talon": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "탈론: 빠른 암살과 시야 장악이 핵심이며, 피흡으로 생존력을 높이는 것이 중요함."
+    },
+    "Taric": {
+      "role": "Support",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "타릭: 아군 보호와 피흡을 통한 생존력이 핵심이며, 적의 공격 차단이 중요함."
+    },
+    "Teemo": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "티모: 독성이 있는 포킹과 시야 장악이 핵심이며, 적 암살 능력이 중요함."
     },
     "Thresh": {
       "role": "Support",
       "isTank": true,
       "isSupport": true,
       "isCarry": false,
-      "damageType": "Hybrid",
-      "description": "탱커 서포터. 시야 점수와 어시스트가 핵심."
+      "damageType": "AP",
+      "description": "- 쓰레쉬: 시야 확보와 적의 이동 제한(훔치는 사슬, 죽음의 손길)이 핵심적임."
     },
-    "Braum": {
-      "role": "Support",
+    "Tristana": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "트리스타나: 포킹과 암살 능력이 뛰어나고, 공격력이 주요한 평가 기준임."
+    },
+    "Trundle": {
+      "role": "Fighter",
       "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "트런들: 스택을 쌓아 피흡하며 탱킹과 지속딜이 중요함."
+    },
+    "Tryndamere": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "트린다미어: 스택을 통한 지속적인 데미지와 피흡, 생존력이 중요함."
+    },
+    "TwistedFate": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "트위스티드 페이트: 시야 확보와 궁극기 활용이 핵심이며, 암살 및 포킹 능력이 중요하다."
+    },
+    "Twitch": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "트위치: 암살과 스택을 통한 지속적인 피해가 핵심이며, 시야 조절이 중요함."
+    },
+    "Udyr": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "우디르: 스택 관리와 피흡을 통해 지속적인 전투력 유지가 중요함."
+    },
+    "Urgot": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 우르곳: 스택을 쌓아 강력한 피흡과 지속적인 전투 능력이 중요함."
+    },
+    "Varus": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "Hybrid",
+      "description": "- 바루스: 스택을 쌓으며 피흡과 포킹 능력으로 지속적인 압박이 중요함."
+    },
+    "Vayne": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 베인: 스택을 쌓아 더 강력한 암살자가 되며, 피흡과 기동성이 중요함."
+    },
+    "Veigar": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 베이가: 스택을 통해 폭발적인 AP를 쌓고, 강력한 포킹과 암살 능력이 중요함."
+    },
+    "Velkoz": {
+      "role": "Mage",
+      "isTank": false,
       "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 벨코즈: 포킹과 시야 장악이 핵심이며, 스킬 연계로 높은 AP 데미지를 기록하는 것이 중요함."
+    },
+    "Vex": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
       "isCarry": false,
       "damageType": "AD",
-      "description": "탱커 서포터. 받은 피해량과 시야 점수가 중요."
+      "description": "Vex: 적을 암살하는 스킬 연계와 강력한 포킹 능력이 중요함."
+    },
+    "Vi": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- Vi: 강력한 암살 능력과 피흡을 통해 적을 빠르게 처치하는 것이 중요함."
+    },
+    "Viego": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 비에고: 적 챔피언 처치 후 스킬 활용으로 빠른 암살과 피흡이 중요함."
+    },
+    "Viktor": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 빅터: AP 딜러로서 포킹과 스킬 시야 장악이 핵심이다."
+    },
+    "Vladimir": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "블라디미르: 피흡과 스택 관리가 핵심이며, 지속적인 포킹 능력이 중요함."
+    },
+    "Volibear": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "볼리베어: 스택을 통한 지속적인 피흡과 강력한 초크 능력이 중요함."
+    },
+    "Warwick": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "워윅: 피흡을 통한 생존력이 핵심이며, 적 추적과 암살 능력이 중요함."
+    },
+    "Xayah": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "Xayah: 스택을 쌓아 피흡과 폭발적인 딜을 통해 생존과 암살이 중요함."
+    },
+    "Xerath": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 제라스: 포킹 능력과 시야 확보가 핵심이며, 스킬로 적을 지속적으로 압박해야 함."
+    },
+    "XinZhao": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "신 짜오: 스택이 쌓일수록 강력한 피흡과 돌진 능력이 중요함."
+    },
+    "Yasuo": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "야스오: 강력한 피흡과 암살 능력으로 적 챔피언을 빠르게 처치하는 것이 중요함."
+    },
+    "Yone": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 요네: 스택과 피흡을 활용한 지속적인 생존과 암살 능력이 중요함."
+    },
+    "Yorick": {
+      "role": "Fighter",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "- 요릭: 소환물 관리와 적을 지속적으로 압박하는 데미지가 중요함."
+    },
+    "Yunara": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "윤아라: 스택 기반 공격력 강화와 높은 피흡으로 지속적인 딜링이 중요함."
+    },
+    "Yuumi": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 유미: 아군과의 연계 및 시야 확보가 핵심이며, 피흡과 포킹으로 지원해야 함."
+    },
+    "Zaahen": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "Zaahen: 스택을 쌓아 피흡과 높은 지속 데미지로 전투에서 우위를 점하는 것이 중요함."
+    },
+    "Zac": {
+      "role": "Tank",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "- 잭: 스택을 쌓아 강력한 피흡과 CC로 팀fight에서 주도권을 잡는 것이 중요함."
+    },
+    "Zed": {
+      "role": "Assassin",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "제드: 암살과 포킹 능력이 핵심이며, 시야 확보가 중요함."
+    },
+    "Zeri": {
+      "role": "Marksman",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "- 제리: 스택을 통한 지속적인 AD 증가와 기동성이 핵심이며, 포킹 능력도 중요함."
+    },
+    "Ziggs": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "징크스: 포킹 능력이 뛰어나며, 적의 시야를 차단하는 게 중요함."
+    },
+    "Zilean": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 질리언: 스킬 활용과 시야 확보가 중요하며, 아군의 생존과 속도를 지원해야 함."
+    },
+    "Zoe": {
+      "role": "Mage",
+      "isTank": true,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- 조이: 포킹과 암살 능력이 핵심이며, 시야 장악이 중요함."
+    },
+    "Zyra": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "- Zyra: 포킹과 시야 장악이 중요하며, 스택 기반의 강력한 AP 딜러임."
     }
   }
 }
-
