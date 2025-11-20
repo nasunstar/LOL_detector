@@ -1,0 +1,45 @@
+{
+  "champions": {
+    "Aatrox": {
+      "role": "Fighter",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AD",
+      "description": "탑 라인 전사형 챔피언. 딜량과 받은 피해량 모두 중요."
+    },
+    "Ahri": {
+      "role": "Mage",
+      "isTank": false,
+      "isSupport": false,
+      "isCarry": true,
+      "damageType": "AP",
+      "description": "미드 라인 마법사. 딜량이 핵심 지표."
+    },
+    "Soraka": {
+      "role": "Support",
+      "isTank": false,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AP",
+      "description": "힐러 서포터. 딜량보다 힐량과 시야 점수가 중요."
+    },
+    "Thresh": {
+      "role": "Support",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "Hybrid",
+      "description": "탱커 서포터. 시야 점수와 어시스트가 핵심."
+    },
+    "Braum": {
+      "role": "Support",
+      "isTank": true,
+      "isSupport": true,
+      "isCarry": false,
+      "damageType": "AD",
+      "description": "탱커 서포터. 받은 피해량과 시야 점수가 중요."
+    }
+  }
+}
+
