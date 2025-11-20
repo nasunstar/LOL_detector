@@ -290,63 +290,49 @@ async def detailed_analysis(ctx, summoner_info: str):
                                                         deaths_before_objective_lost += 1
                                                         break
             
+            # 세부 지표와 함수 지표를 특징으로 하는 구조
             participant_data = {
-                'participantId': participant_id,  # 타임라인 이벤트 매칭용
+                # === 기본 정보 ===
+                'participantId': participant_id,
                 'summonerName': participant.get('riotIdGameName') or participant.get('summonerName', 'Unknown'),
                 'championName': champion_name,
-                'teamPosition': participant.get('teamPosition', 'UNKNOWN'),  # 포지션 정보
-                'championRole': champion_info.get('role', 'Unknown'),  # 챔피언 역할
-                'isTank': champion_info.get('isTank', False),  # 탱커 여부
-                'isSupport': champion_info.get('isSupport', False),  # 서포터 여부
-                'isCarry': champion_info.get('isCarry', False),  # 캐리형 여부
-                'damageType': champion_info.get('damageType', 'Unknown'),  # 데미지 타입
-                'championDescription': champion_info.get('description', ''),  # 챔피언 설명
-                # 기본 KDA
-                'kills': kills,
-                'deaths': participant['deaths'],
-                'assists': assists,
-                'killParticipation': round(kill_participation, 1),  # 킬 관여율 (%)
-                # 솔킬 및 특수 킬 지표
-                'firstBloodKill': participant.get('firstBloodKill', False),
-                'firstBloodAssist': participant.get('firstBloodAssist', False),
-                'soloKills': participant.get('soloKills', 0),
-                'doubleKills': participant.get('doubleKills', 0),
-                'tripleKills': participant.get('tripleKills', 0),
-                'quadraKills': participant.get('quadraKills', 0),
-                'pentaKills': participant.get('pentaKills', 0),
-                # 딜량 및 피해
-                'totalDamageDealt': participant['totalDamageDealtToChampions'],
-                'totalDamageTaken': participant['totalDamageTaken'],
-                'damageDealtToObjectives': participant.get('damageDealtToObjectives', 0),
-                'damageDealtToTurrets': participant.get('damageDealtToTurrets', 0),
-                'trueDamageDealt': participant.get('trueDamageDealt', 0),
-                # 시야 관련
-                'visionScore': participant['visionScore'],
-                'wardsPlaced': participant.get('wardsPlaced', 0),
-                'wardsKilled': participant.get('wardsKilled', 0),
-                'visionWardsBoughtInGame': participant.get('visionWardsBoughtInGame', 0),
-                # 핵심 와드 (전략적 위치)
-                'keyWards': key_wards,  # 최대 15개
-                # 골드 및 CS
-                'goldEarned': participant['goldEarned'],
-                'totalMinionsKilled': participant.get('totalMinionsKilled', 0),
-                'neutralMinionsKilled': participant.get('neutralMinionsKilled', 0),
-                'totalCS': calculated_metrics['cs_total'],
-                'csPerMinute': calculated_metrics['cs_per_min'],
-                'goldPerMinute': calculated_metrics['gold_per_min'],
+                'teamPosition': participant.get('teamPosition', 'UNKNOWN'),
+                'championRole': champion_info.get('role', 'Unknown'),
+                'isTank': champion_info.get('isTank', False),
+                'isSupport': champion_info.get('isSupport', False),
+                'isCarry': champion_info.get('isCarry', False),
+                'damageType': champion_info.get('damageType', 'Unknown'),
+                'championDescription': champion_info.get('description', ''),
+                
+                # === 함수 지표 (계산된 지표) - 특징 ===
+                # 효율성 지표
+                'dpm': calculated_metrics['dpm'],
+                'damagePerGold': calculated_metrics['damagePerGold'],
+                'damagePerDeath': calculated_metrics['damagePerDeath'],
+                'kdaRatio': calculated_metrics['kdaRatio'],
+                'damagePerKill': calculated_metrics['damagePerKill'],
+                'visionPerMinute': calculated_metrics['visionPerMinute'],
                 # 타임라인 기반 지표 (10분 시점)
                 'csAt10': calculated_metrics['csAt10'],
                 'goldAt10': calculated_metrics['goldAt10'],
                 'levelAt10': calculated_metrics['levelAt10'],
                 'xpAt10': calculated_metrics['xpAt10'],
-                # 효율성 지표
-                'dpm': calculated_metrics['dpm'],  # 분당 딜량
-                'damagePerGold': calculated_metrics['damagePerGold'],  # 딜/골드 비율
-                'damagePerDeath': calculated_metrics['damagePerDeath'],  # 데스당 딜량
-                'kdaRatio': calculated_metrics['kdaRatio'],  # KDA 비율
-                'damagePerKill': calculated_metrics['damagePerKill'],  # 킬당 딜량
-                'visionPerMinute': calculated_metrics['visionPerMinute'],  # 분당 시야 점수
-                # 오브젝트 관련
+                # 분당 지표
+                'csPerMinute': calculated_metrics['cs_per_min'],
+                'goldPerMinute': calculated_metrics['gold_per_min'],
+                
+                # === 세부 지표 - 특징 ===
+                # 솔킬 및 특수 킬 지표
+                'soloKills': participant.get('soloKills', 0),
+                'firstBloodKill': participant.get('firstBloodKill', False),
+                'firstBloodAssist': participant.get('firstBloodAssist', False),
+                'doubleKills': participant.get('doubleKills', 0),
+                'tripleKills': participant.get('tripleKills', 0),
+                'quadraKills': participant.get('quadraKills', 0),
+                'pentaKills': participant.get('pentaKills', 0),
+                # 오브젝트 딜량 및 처치
+                'damageDealtToObjectives': participant.get('damageDealtToObjectives', 0),
+                'damageDealtToTurrets': participant.get('damageDealtToTurrets', 0),
                 'turretKills': participant.get('turretKills', 0),
                 'inhibitorKills': participant.get('inhibitorKills', 0),
                 'dragonKills': participant.get('dragonKills', 0),
@@ -355,16 +341,35 @@ async def detailed_analysis(ctx, summoner_info: str):
                 'firstTowerAssist': participant.get('firstTowerAssist', False),
                 'firstInhibitorKill': participant.get('firstInhibitorKill', False),
                 'firstInhibitorAssist': participant.get('firstInhibitorAssist', False),
-                # 기타
+                # 시야 관련 세부 지표
+                'visionScore': participant['visionScore'],
+                'wardsPlaced': participant.get('wardsPlaced', 0),
+                'wardsKilled': participant.get('wardsKilled', 0),
+                'visionWardsBoughtInGame': participant.get('visionWardsBoughtInGame', 0),
+                'keyWards': key_wards,
+                # 사망 위치 및 오브젝트 교환 분석
+                'deathsInEnemyTerritory': deaths_in_enemy_territory,
+                'deathsAfterObjective': deaths_after_objective,
+                'deathsBeforeObjectiveLost': deaths_before_objective_lost,
+                # 기타 세부 지표
+                'totalDamageTaken': participant['totalDamageTaken'],
+                'trueDamageDealt': participant.get('trueDamageDealt', 0),
                 'totalHeal': participant.get('totalHeal', 0) + participant.get('totalHealsOnTeammates', 0),
                 'totalShieldedOnTeammates': participant.get('totalShieldedOnTeammates', 0),
                 'timeCCingOthers': participant.get('timeCCingOthers', 0),
                 'totalTimeSpentDead': participant.get('totalTimeSpentDead', 0),
                 'longestTimeSpentLiving': participant.get('longestTimeSpentLiving', 0),
-                # 사망 위치 및 오브젝트 교환 분석
-                'deathsInEnemyTerritory': deaths_in_enemy_territory,  # 적 진영에서 죽은 횟수
-                'deathsAfterObjective': deaths_after_objective,  # 오브젝트 처치 후 죽은 횟수 (교환)
-                'deathsBeforeObjectiveLost': deaths_before_objective_lost,  # 오브젝트 손실 전에 죽은 횟수
+                
+                # === 기본 지표 (참고용) ===
+                'totalDamageDealt': participant['totalDamageDealtToChampions'],
+                'totalCS': calculated_metrics['cs_total'],
+                'goldEarned': participant['goldEarned'],
+                'totalMinionsKilled': participant.get('totalMinionsKilled', 0),
+                'neutralMinionsKilled': participant.get('neutralMinionsKilled', 0),
+                'kills': kills,
+                'deaths': participant['deaths'],
+                'assists': assists,
+                'killParticipation': round(kill_participation, 1),
                 'win': participant['win'],
                 'teamId': team_id
             }
